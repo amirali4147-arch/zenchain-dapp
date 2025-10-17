@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZTC Casino</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #050505 0%, #000000 100%);
+            min-height: 100vh;
+        }
+
+        :root {
+            --primary-green: #00ff88;
+            --gold: #ffd700;
+            --dark-gold: #b8860b;
+            --black: #000000;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --card-bg: #111111;
+            --text-light: #ffffff;
+            --bronze: #cd7f32;
+            --silver: #c0c0c0;
+        }
+
+        .main-header {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary-green);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .logo h1 {
+            color: var(--gold);
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-connect, .btn-hero-connect {
+            background: linear-gradient(135deg, var(--primary-green), var(--gold));
+            color: var(--black);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-connect:hover, .btn-hero-connect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .btn-disconnect {
+            background: transparent;
+            color: var(--primary-green);
+            border: 1px solid var(--primary-green);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-disconnect:hover {
+            background: var(--primary-green);
+            color: var(--black);
+        }
+
+        .wallet-info {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .balance {
+            background: var(--card-bg);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--gold);
+        }
+
+        .balance-amount {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .gm-points {
+            background: var(--card-bg);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem 1rem;
+        }
+
+        .connect-section {
+            display: block;
+        }
+
+        .connect-hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: rgba(17, 17, 17, 0.9);
+            border-radius: 20px;
+            border: 2px solid var(--gold);
+            margin: 2rem auto;
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+        }
+
+        .connect-hero h1 {
+            color: var(--gold);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .connect-hero p {
+            color: var(--primary-green);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .network-info {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 10px;
+            border: 1px solid var(--primary-green);
+        }
+
+        .network-info p {
+            margin: 0.5rem 0;
+            color: var(--text-light);
+        }
+
+        .btn-hero-connect {
+            font-size: 1.2rem;
+            padding: 15px 30px;
+            margin-top: 1rem;
+        }
+
+        .games-section {
+            display: none;
+            margin-top: 3rem;
+        }
+
+        .section-title {
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .game-card {
+            background: linear-gradient(145deg, var(--card-bg), #1a1a1a);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-green), var(--gold));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .game-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .game-card:hover {
+            border-color: var(--primary-green);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.2);
+        }
+
+        .game-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .game-card h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .game-card p {
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .game-bet {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--gold);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            border: 1px solid var(--gold);
+        }
+
+        .rewards-section {
+            display: none;
+            margin-top: 3rem;
+        }
+
+        .rewards-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gm-counter {
+            background: linear-gradient(145deg, var(--card-bg), #1a1a1a);
+            border: 2px solid var(--primary-green);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .gm-progress {
+            background: rgba(0, 255, 136, 0.2);
+            border-radius: 10px;
+            height: 20px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .gm-progress-bar {
+            background: linear-gradient(90deg, var(--primary-green), var(--gold));
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .gm-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn-gm {
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: var(--black);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-gm:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-gm:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .chests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .chest-card {
+            background: linear-gradient(145deg, var(--card-bg), #1a1a1a);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chest-card.bronze {
+            border-color: var(--bronze);
+        }
+
+        .chest-card.silver {
+            border-color: var(--silver);
+        }
+
+        .chest-card.gold {
+            border-color: var(--gold);
+        }
+
+        .chest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+        }
+
+        .chest-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .chest-card h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .chest-card.bronze h4 { color: var(--bronze); }
+        .chest-card.silver h4 { color: var(--silver); }
+        .chest-card.gold h4 { color: var(--gold); }
+
+        .chest-card p {
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+
+        .chest-require {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .notification {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-green);
+            color: var(--black);
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 10000;
+            max-width: 400px;
+        }
+
+        .notification-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification button {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--black);
+        }
+
+        .gm-timer {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid #ff4444;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .timer-text {
+            color: #ff4444;
+            font-weight: bold;
+        }
+
+        .gm-stats {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--primary-green);
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+        }
+
+        .transaction-status {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .status-pending {
+            color: var(--gold);
+        }
+
+        .status-success {
+            color: var(--primary-green);
+        }
+
+        .status-error {
+            color: #ff4444;
+        }
+
+        /* استایل‌های مودال بازی */
+        .game-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .game-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(145deg, var(--card-bg), #1a1a1a);
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .game-title {
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        .btn-close {
+            background: transparent;
+            border: none;
+            color: var(--primary-green);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .bet-info {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .game-result {
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .result-win {
+            background: rgba(0, 255, 136, 0.2);
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .result-lose {
+            background: rgba(255, 68, 68, 0.2);
+            border: 2px solid #ff4444;
+            color: #ff4444;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* استایل‌های مخصوص بازی شیر یا خط */
+        .coin-container {
+            margin: 2rem 0;
+            perspective: 1000px;
+        }
+
+        .coin {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s ease-in-out;
+        }
+
+        .coin.flipping {
+            animation: flip 1s ease-in-out;
+        }
+
+        @keyframes flip {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(1800deg); }
+            100% { transform: rotateY(3600deg); }
+        }
+
+        .coin-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .heads {
+            background: linear-gradient(45deg, var(--gold), var(--dark-gold));
+            color: var(--black);
+        }
+
+        .tails {
+            background: linear-gradient(45deg, #333, #666);
+            color: var(--gold);
+            transform: rotateY(180deg);
+        }
+
+        .choice-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .btn-choice {
+            background: linear-gradient(135deg, var(--primary-green), var(--gold));
+            color: var(--black);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 150px;
+        }
+
+        .btn-choice:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-choice:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* استایل‌های مخصوص بازی سنگ کاغذ قیچی */
+        .rps-choices {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .rps-choice {
+            background: linear-gradient(135deg, var(--primary-green), var(--gold));
+            border: none;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .rps-choice:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .rps-choice:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .rps-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+        }
+
+        .rps-player, .rps-computer {
+            text-align: center;
+            flex: 1;
+        }
+
+        .rps-icon {
+            font-size: 4rem;
+            margin: 1rem 0;
+        }
+
+        .rps-vs {
+            font-size: 2rem;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* استایل‌های مخصوص بازی گردونه شانس */
+        .wheel-container {
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .wheel {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: conic-gradient(
+                #ff4444 0deg 60deg,
+                #ffd700 60deg 120deg,
+                #00ff88 120deg 180deg,
+                #1e90ff 180deg 240deg,
+                #9370db 240deg 300deg,
+                #ff69b4 300deg 360deg
+            );
+            position: relative;
+            transition: transform 3s cubic-bezier(0.2, 0.8, 0.3, 1);
+        }
+
+        .wheel.spinning {
+            animation: spin 3s cubic-bezier(0.2, 0.8, 0.3, 1);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(1800deg); }
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 20px solid var(--gold);
+        }
+
+        .btn-spin {
+            background: linear-gradient(135deg, var(--primary-green), var(--gold));
+            color: var(--black);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn-spin:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-spin:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* استایل‌های مخصوص بازی بلک جک */
+        .blackjack-area {
+            margin: 2rem 0;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 1rem 0;
+            min-height: 120px;
+        }
+
+        .card {
+            width: 80px;
+            height: 120px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: black;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        .card.red {
+            color: #ff4444;
+        }
+
+        .card.back {
+            background: linear-gradient(45deg, var(--primary-green), var(--gold));
+            color: white;
+        }
+
+        .blackjack-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .btn-game {
+            background: linear-gradient(135deg, var(--primary-green), var(--gold));
+            color: var(--black);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-game:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-game:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .scores {
+            display: flex;
+            justify-content: space-around;
+            margin: 1rem 0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .main-header .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .wallet-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chests-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gm-info {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .connect-hero h1 {
+                font-size: 2rem;
+            }
+
+            .rps-choices {
+                flex-wrap: wrap;
+            }
+
+            .blackjack-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1>🎰 ZTC Casino</h1>
+            </div>
+            
+            <div class="wallet-info" id="walletInfo">
+                <div class="balance">
+                    <span class="balance-amount" id="balanceAmount">0</span>
+                    <span class="balance-symbol">ZTC</span>
+                </div>
+                <div class="gm-points">
+                    <span>GM: </span>
+                    <span id="gmPoints">0</span>
+                </div>
+                <button class="btn-disconnect" onclick="disconnectWallet()">Disconnect</button>
+            </div>
+            
+            <button class="btn-connect" id="connectButton" onclick="connectWallet()">
+                Connect MetaMask
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="connect-section" id="connectSection">
+            <div class="connect-hero">
+                <h1>Welcome to ZTC Casino! 🎲</h1>
+                <p>Connect MetaMask to start playing and earn ZTC</p>
+                <button class="btn-hero-connect" onclick="connectWallet()">
+                    🎰 Connect MetaMask
+                </button>
+                <div class="network-info">
+                    <p>Network: <strong>ZenChain Testnet</strong></p>
+                    <p>Chain ID: <strong>8408</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="games-section" id="gamesSection">
+            <h2 class="section-title">🎮 Games</h2>
+            <div class="games-grid">
+                <div class="game-card" onclick="openGame('coinFlip')">
+                    <div class="game-icon">🪙</div>
+                    <h3>Coin Flip</h3>
+                    <p>50-50 chance to win</p>
+                    <div class="game-bet">Bet: 1 ZTC</div>
+                </div>
+                
+                <div class="game-card" onclick="openGame('rps')">
+                    <div class="game-icon">✂️</div>
+                    <h3>Rock Paper Scissors</h3>
+                    <p>Classic game with big rewards</p>
+                    <div class="game-bet">Bet: 2 ZTC</div>
+                </div>
+                
+                <div class="game-card" onclick="openGame('wheel')">
+                    <div class="game-icon">🎡</div>
+                    <h3>Wheel of Fortune</h3>
+                    <p>Test your luck</p>
+                    <div class="game-bet">Bet: 0.5 ZTC</div>
+                </div>
+                
+                <div class="game-card" onclick="openGame('blackjack')">
+                    <div class="game-icon">🃏</div>
+                    <h3>Blackjack</h3>
+                    <p>Get 21 and win</p>
+                    <div class="game-bet">Bet: 5 ZTC</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="rewards-section" id="rewardsSection">
+            <h2 class="section-title">🏆 Rewards & Chests</h2>
+            <div class="rewards-container">
+                <div class="gm-counter">
+                    <div class="gm-progress">
+                        <div class="gm-progress-bar" id="gmProgressBar"></div>
+                    </div>
+                    <div class="gm-info">
+                        <span>GM Points: <strong id="currentGM">0</strong>/20</span>
+                        <button class="btn-gm" onclick="claimGM()" id="claimGMBtn">
+                            Claim GM Point 🎯
+                        </button>
+                    </div>
+                    
+                    <div class="gm-timer" id="gmTimer">
+                        <div class="timer-text">Next GM available in: <span id="countdown">24:00:00</span></div>
+                    </div>
+
+                    <div class="transaction-status" id="transactionStatus">
+                        <div id="statusMessage">Processing transaction...</div>
+                    </div>
+
+                    <div class="gm-stats">
+                        <div class="stat-item">
+                            <span>Total GM Points:</span>
+                            <span id="totalGMPoints">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Last GM Claim:</span>
+                            <span id="lastGMClaim">Never</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Next Available:</span>
+                            <span id="nextGMAvailable">Now</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chests-grid">
+                    <div class="chest-card bronze">
+                        <div class="chest-icon">🎁</div>
+                        <h4>Bronze Chest</h4>
+                        <p>10-50 ZTC</p>
+                        <div class="chest-require">Requires: 20 GM</div>
+                    </div>
+                    <div class="chest-card silver">
+                        <div class="chest-icon">🥈</div>
+                        <h4>Silver Chest</h4>
+                        <p>50-200 ZTC</p>
+                        <div class="chest-require">Requires: 50 GM</div>
+                    </div>
+                    <div class="chest-card gold">
+                        <div class="chest-icon">🏆</div>
+                        <h4>Gold Chest</h4>
+                        <p>200-1000 ZTC</p>
+                        <div class="chest-require">Requires: 100 GM</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- مودال بازی شیر یا خط -->
+    <div class="game-modal" id="coinFlipModal">
+        <div class="game-container">
+            <div class="game-header">
+                <h2 class="game-title">🎯 Coin Flip</h2>
+                <button class="btn-close" onclick="closeGame('coinFlip')">×</button>
+            </div>
+            
+            <div class="bet-info">
+                <p>Bet Amount: <strong>1 ZTC</strong></p>
+                <p>Win Prize: <strong>1.8 ZTC</strong> (10% house fee)</p>
+            </div>
+
+            <div class="coin-container">
+                <div class="coin" id="coinFlipCoin">
+                    <div class="coin-face heads">HEADS</div>
+                    <div class="coin-face tails">TAILS</div>
+                </div>
+            </div>
+
+            <div class="choice-buttons">
+                <button class="btn-choice" onclick="playCoinFlip('heads')" id="headsBtn">
+                    🪙 HEADS
+                </button>
+                <button class="btn-choice" onclick="playCoinFlip('tails')" id="tailsBtn">
+                    🪙 TAILS
+                </button>
+            </div>
+
+            <div class="game-result" id="coinFlipResult">
+                <h3 id="coinFlipResultTitle">Result</h3>
+                <p id="coinFlipResultMessage">Waiting for result...</p>
+                <p id="coinFlipTransactionInfo" style="font-size: 0.8rem; margin-top: 0.5rem;"></p>
+            </div>
+
+            <div class="game-stats">
+                <div class="stat-item">
+                    <div>Wins</div>
+                    <div class="stat-value" id="coinFlipWins">0</div>
+                </div>
+                <div class="stat-item">
+                    <div>Losses</div>
+                    <div class="stat-value" id="coinFlipLosses">0</div>
+                </div>
+                <div class="stat-item">
+                    <div>Profit</div>
+                    <div class="stat-value" id="coinFlipProfit">0 ZTC</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال بازی سنگ کاغذ قیچی -->
+    <div class="game-modal" id="rpsModal">
+        <div class="game-container">
+            <div class="game-header">
+                <h2 class="game-title">✂️ Rock Paper Scissors</h2>
+                <button class="btn-close" onclick="closeGame('rps')">×</button>
+            </div>
+            
+            <div class="bet-info">
+                <p>Bet Amount: <strong>2 ZTC</strong></p>
+                <p>Win Prize: <strong>3.6 ZTC</strong> (10% house fee)</p>
+            </div>
+
+            <div class="rps-display">
+                <div class="rps-player">
+                    <div>YOU</div>
+                    <div class="rps-icon" id="playerRPSChoice">❓</div>
+                </div>
+                <div class="rps-vs">VS</div>
+                <div class="rps-computer">
+                    <div>COMPUTER</div>
+                    <div class="rps-icon" id="computerRPSChoice">❓</div>
+                </div>
+            </div>
+
+            <div class="rps-choices">
+                <button class="rps-choice" onclick="playRPS('rock')">🪨</button>
+                <button class="rps-choice" onclick="playRPS('paper')">📄</button>
+                <button class="rps-choice" onclick="playRPS('scissors')">✂️</button>
+            </div>
+
+            <div class="game-result" id="rpsResult">
+                <h3 id="rpsResultTitle">Result</h3>
+                <p id="rpsResultMessage">Choose your move!</p>
+                <p id="rpsTransactionInfo" style="font-size: 0.8rem; margin-top: 0.5rem;"></p>
+            </div>
+
+            <div class="game-stats">
+                <div class="stat-item">
+                    <div>Wins</div>
+                    <div class="stat-value" id="rpsWins">0</div>
+                </div>
+                <div class="stat-item">
+                    <div>Losses</div>
+                    <div class="stat-value" id="rpsLosses">0</div>
+                </div>
+                <div class="stat-item">
+                    <div>Profit</div>
+                    <div class="stat-value" id="rpsProfit">0 ZTC</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال بازی گردونه شانس -->
+    <div class="game-modal" id="wheelModal">
+        <div class="game-container">
+            <div class="game-header">
+                <h2 class="game-title">🎡 Wheel of Fortune</h2>
+                <button class="btn-close" onclick="closeGame('wheel')">×</button>
+            </div>
+            
+            <div class="bet-info">
+                <p>Bet Amount: <strong>0.5 ZTC</strong></p>
+                <p>Possible Prizes: <strong>0.1x to 5x</strong> your bet</p>
+            </div>
+
+            <div class="wheel-container">
+                <div class="wheel" id="fortuneWheel"></div>
+                <div class="wheel-pointer"></div>
+            </div>
+
+            <button class="btn-spin" onclick="spinWheel()" id="spinBtn">SPIN WHEEL</button>
+
+            <div class="game-result" id="wheelResult">
+                <h3 id="wheelResultTitle">Result</h3>
+                <p id="wheelResultMessage">Spin the wheel to win!</p>
+                <p id="wheelTransactionInfo" style="font-size: 0.8rem; margin-top: 0.5rem;"></p>
+            </div>
+
+            <div class="game-stats">
+                <div class="stat-item">
+                    <div>Spins</div>
+                    <div class="stat-value" id="wheelSpins">0</div>
+                </div>
+                <div class="stat-item">
+                    <div>Total Won</div>
+                    <div class="stat-value" id="wheelTotalWon">0 ZTC</div>
+                </div>
+                <div class="stat-item">
+                    <div>Biggest Win</div>
+                    <div class="stat-value" id="wheelBiggestWin">0 ZTC</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال بازی بلک جک -->
+    <div class="game-modal" id="blackjackModal">
+        <div class="game-container">
+            <div class="game-header">
+                <h2 class="game-title">🃏 Blackjack</h2>
+                <button class="btn-close" onclick="closeGame('blackjack')">×</button>
+            </div>
+            
+            <div class="bet-info">
+                <p>Bet Amount: <strong>5 ZTC</strong></p>
+                <p>Win Prize: <strong>9 ZTC</strong> (10% house fee)</p>
+                <p>Blackjack: <strong>12.5 ZTC</strong> (2.5x)</p>
+            </div>
+
+            <div class="blackjack-area">
+                <div class="scores">
+                    <div>Dealer: <span id="dealerScore">0</span></div>
+                    <div>Player: <span id="playerScore">0</span></div>
+                </div>
+
+                <div class="cards-container">
+                    <div class="card back">?</div>
+                    <div class="card back">?</div>
+                </div>
+
+                <div class="blackjack-buttons">
+                    <button class="btn-game" onclick="blackjackAction('hit')" id="hitBtn">HIT</button>
+                    <button class="btn-game" onclick="blackjackAction('stand')" id="standBtn">STAND</button>
+                    <button class="btn-game" onclick="startBlackjack()" id="startBJBtn">DEAL CARDS</button>
+                </div>
+            </div>
+
+            <div class="game-result" id="blackjackResult">
+                <h3 id="blackjackResultTitle">Blackjack</h3>
+                <p id="blackjackResultMessage">Place your bet and deal cards to start!</p>
+                <p id="blackjackTransactionInfo" style="font-size: 0.8rem; margin-top: 0.5rem;"></p>
+            </div>
+
+            <div class="game-stats">
+                <div class="stat-item">
+                    <div>Wins</div>
+                    <div class="stat-value" id="blackjackWins">0</div>
+                </div>
+                <div class="stat-item">
+                    <div>Losses</div>
+                    <div class="stat-value" id="blackjackLosses">0</div>
+                </div>
+                <div class="stat-item">
+                    <div>Profit</div>
+                    <div class="stat-value" id="blackjackProfit">0 ZTC</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <span id="notificationMessage"></span>
+            <button onclick="hideNotification()">×</button>
+        </div>
+    </div>
+
+    <script>
+        // ZenChain configuration
+        const ZENCHAIN_CONFIG = {
+            chainId: '0x20d8',
+            chainName: 'ZenChain Testnet',
+            rpcUrls: ['https://zenchain-testnet.api.onfinality.io/public'],
+            blockExplorerUrls: ['https://zentrace.io/'],
+            nativeCurrency: {
+                name: 'ZTC',
+                symbol: 'ZTC',
+                decimals: 18
+            }
+        };
+
+        // GM System Configuration
+        const GM_CONFIG = {
+            COOLDOWN_HOURS: 24,
+            GM_POINTS_PER_CLAIM: 1,
+            REQUIRED_GM_FOR_CHEST: 20
+        };
+
+        // Game Configurations
+        const GAME_CONFIG = {
+            coinFlip: { bet: 1, multiplier: 1.8 },
+            rps: { bet: 2, multiplier: 1.8 },
+            wheel: { bet: 0.5, multipliers: [0.1, 0.5, 1, 2, 3, 5] },
+            blackjack: { bet: 5, multiplier: 1.8, blackjackMultiplier: 2.5 }
+        };
+
+        // App state
+        const AppState = {
+            gmPoints: 0,
+            userAddress: null,
+            userBalance: '0',
+            lastGMClaim: null,
+            totalGMPoints: 0,
+            isGMCooldown: false
+        };
+
+        // Game States
+        const GameStates = {
+            coinFlip: { isPlaying: false, wins: 0, losses: 0, profit: 0 },
+            rps: { isPlaying: false, wins: 0, losses: 0, profit: 0 },
+            wheel: { isPlaying: false, spins: 0, totalWon: 0, biggestWin: 0 },
+            blackjack: { 
+                isPlaying: false, 
+                wins: 0, 
+                losses: 0, 
+                profit: 0,
+                playerCards: [],
+                dealerCards: [],
+                gameStarted: false
+            }
+        };
+
+        // Utility functions
+        function showNotification(message, isError = false) {
+            const notification = document.getElementById('notification');
+            const messageElement = document.getElementById('notificationMessage');
+            
+            messageElement.textContent = message;
+            notification.style.display = 'block';
+            notification.style.background = isError ? '#ff4444' : 'var(--primary-green)';
+            
+            setTimeout(() => {
+                hideNotification();
+            }, 5000);
+        }
+
+        function hideNotification() {
+            document.getElementById('notification').style.display = 'none';
+        }
+
+        function weiToEther(wei) {
+            return (parseInt(wei) / 1e18).toFixed(4);
+        }
+
+        function etherToWei(ether) {
+            return Math.floor(ether * 1e18);
+        }
+
+        // GM System Functions
+        function initializeGMSystem() {
+            loadGMData();
+            updateGMDisplay();
+            checkGMCooldown();
+            startCooldownTimer();
+        }
+
+        function loadGMData() {
+            const savedData = localStorage.getItem('ztc_casino_gm_data');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                AppState.gmPoints = data.gmPoints || 0;
+                AppState.lastGMClaim = data.lastGMClaim ? new Date(data.lastGMClaim) : null;
+                AppState.totalGMPoints = data.totalGMPoints || 0;
+            }
+        }
+
+        function saveGMData() {
+            const data = {
+                gmPoints: AppState.gmPoints,
+                lastGMClaim: AppState.lastGMClaim,
+                totalGMPoints: AppState.totalGMPoints
+            };
+            localStorage.setItem('ztc_casino_gm_data', JSON.stringify(data));
+        }
+
+        function updateGMDisplay() {
+            document.getElementById('gmPoints').textContent = AppState.gmPoints;
+            document.getElementById('currentGM').textContent = AppState.gmPoints;
+            document.getElementById('totalGMPoints').textContent = AppState.totalGMPoints;
+            
+            const progress = Math.min((AppState.gmPoints / GM_CONFIG.REQUIRED_GM_FOR_CHEST) * 100, 100);
+            document.getElementById('gmProgressBar').style.width = `${progress}%`;
+            
+            if (AppState.lastGMClaim) {
+                document.getElementById('lastGMClaim').textContent = 
+                    AppState.lastGMClaim.toLocaleString();
+            }
+        }
+
+        function checkGMCooldown() {
+            if (!AppState.lastGMClaim) {
+                AppState.isGMCooldown = false;
+                return;
+            }
+
+            const now = new Date();
+            const lastClaim = new Date(AppState.lastGMClaim);
+            const hoursSinceLastClaim = (now - lastClaim) / (1000 * 60 * 60);
+            
+            AppState.isGMCooldown = hoursSinceLastClaim < GM_CONFIG.COOLDOWN_HOURS;
+            
+            const claimBtn = document.getElementById('claimGMBtn');
+            if (AppState.isGMCooldown) {
+                claimBtn.disabled = true;
+                claimBtn.textContent = 'GM Cooldown ⏰';
+                document.getElementById('gmTimer').style.display = 'block';
+            } else {
+                claimBtn.disabled = false;
+                claimBtn.textContent = 'Claim GM Point 🎯';
+                document.getElementById('gmTimer').style.display = 'none';
+                document.getElementById('nextGMAvailable').textContent = 'Now';
+            }
+        }
+
+        function startCooldownTimer() {
+            setInterval(() => {
+                if (AppState.lastGMClaim) {
+                    const now = new Date();
+                    const lastClaim = new Date(AppState.lastGMClaim);
+                    const elapsed = now - lastClaim;
+                    const remaining = (GM_CONFIG.COOLDOWN_HOURS * 60 * 60 * 1000) - elapsed;
+                    
+                    if (remaining > 0) {
+                        const hours = Math.floor(remaining / (1000 * 60 * 60));
+                        const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+                        const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+                        
+                        document.getElementById('countdown').textContent = 
+                            `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                        
+                        const nextAvailable = new Date(lastClaim.getTime() + (GM_CONFIG.COOLDOWN_HOURS * 60 * 60 * 1000));
+                        document.getElementById('nextGMAvailable').textContent = 
+                            nextAvailable.toLocaleTimeString();
+                    } else {
+                        checkGMCooldown();
+                    }
+                }
+            }, 1000);
+        }
+
+        // Claim GM point with blockchain transaction
+        async function claimGM() {
+            if (!AppState.userAddress) {
+                showNotification('Please connect MetaMask first', true);
+                return;
+            }
+
+            if (AppState.isGMCooldown) {
+                showNotification('GM cooldown active. Please wait 24 hours.', true);
+                return;
+            }
+
+            try {
+                const statusElement = document.getElementById('transactionStatus');
+                const statusMessage = document.getElementById('statusMessage');
+                statusElement.style.display = 'block';
+                statusElement.className = 'transaction-status status-pending';
+                statusMessage.textContent = 'Processing GM claim transaction...';
+
+                document.getElementById('claimGMBtn').disabled = true;
+
+                // Create a REAL transaction with minimal value (0.0001 ZTC)
+                const transactionParameters = {
+                    from: AppState.userAddress,
+                    to: AppState.userAddress,
+                    value: '0x' + (100000000000000).toString(16),
+                    gas: '0x' + (21000).toString(16),
+                    chainId: ZENCHAIN_CONFIG.chainId
+                };
+
+                const txHash = await window.ethereum.request({
+                    method: 'eth_sendTransaction',
+                    params: [transactionParameters]
+                });
+
+                statusMessage.textContent = 'Waiting for confirmation...';
+                
+                let receipt = null;
+                let attempts = 0;
+                const maxAttempts = 30;
+
+                while (!receipt && attempts < maxAttempts) {
+                    try {
+                        receipt = await window.ethereum.request({
+                            method: 'eth_getTransactionReceipt',
+                            params: [txHash]
+                        });
+                        
+                        if (!receipt) {
+                            await new Promise(resolve => setTimeout(resolve, 6000));
+                            attempts++;
+                            statusMessage.textContent = `Waiting for confirmation... (${attempts}/${maxAttempts})`;
+                        }
+                    } catch (error) {
+                        await new Promise(resolve => setTimeout(resolve, 6000));
+                        attempts++;
+                    }
+                }
+
+                if (receipt && receipt.status === '0x1') {
+                    statusElement.className = 'transaction-status status-success';
+                    statusMessage.textContent = `GM claimed successfully! TX: ${txHash.substring(0, 10)}...`;
+
+                    AppState.gmPoints += GM_CONFIG.GM_POINTS_PER_CLAIM;
+                    AppState.totalGMPoints += GM_CONFIG.GM_POINTS_PER_CLAIM;
+                    AppState.lastGMClaim = new Date();
+                    AppState.isGMCooldown = true;
+
+                    saveGMData();
+                    updateGMDisplay();
+                    checkGMCooldown();
+
+                    showNotification(`🎉 GM Point claimed! Total: ${AppState.gmPoints}/20`);
+                    
+                    setTimeout(() => {
+                        updateBalance();
+                    }, 2000);
+
+                } else {
+                    throw new Error('Transaction failed or not confirmed');
+                }
+
+            } catch (error) {
+                console.error('GM claim error:', error);
+                
+                const statusElement = document.getElementById('transactionStatus');
+                const statusMessage = document.getElementById('statusMessage');
+                statusElement.style.display = 'block';
+                statusElement.className = 'transaction-status status-error';
+                
+                if (error.code === 4001) {
+                    statusMessage.textContent = 'Transaction cancelled by user';
+                } else if (error.message?.includes('insufficient funds')) {
+                    statusMessage.textContent = 'Insufficient funds for transaction';
+                } else {
+                    statusMessage.textContent = 'Transaction failed: ' + (error.message || 'Unknown error');
+                }
+
+                document.getElementById('claimGMBtn').disabled = false;
+                showNotification('GM claim failed. Please try again.', true);
+            }
+        }
+
+        // Game Management Functions
+        function openGame(gameType) {
+            if (!AppState.userAddress) {
+                showNotification('Please connect MetaMask first', true);
+                return;
+            }
+
+            loadGameStats(gameType);
+            document.getElementById(`${gameType}Modal`).style.display = 'block';
+            resetGameUI(gameType);
+        }
+
+        function closeGame(gameType) {
+            document.getElementById(`${gameType}Modal`).style.display = 'none';
+            GameStates[gameType].isPlaying = false;
+            resetGameUI(gameType);
+        }
+
+        function resetGameUI(gameType) {
+            const resultDiv = document.getElementById(`${gameType}Result`);
+            resultDiv.style.display = 'none';
+            
+            // Enable all buttons
+            const buttons = document.querySelectorAll(`#${gameType}Modal button`);
+            buttons.forEach(btn => {
+                if (!btn.classList.contains('btn-close')) {
+                    btn.disabled = false;
+                }
+            });
+        }
+
+        function loadGameStats(gameType) {
+            const savedStats = localStorage.getItem(`ztc_${gameType}_stats`);
+            if (savedStats) {
+                const stats = JSON.parse(savedStats);
+                Object.assign(GameStates[gameType], stats);
+                updateGameStatsDisplay(gameType);
+            }
+        }
+
+        function saveGameStats(gameType) {
+            localStorage.setItem(`ztc_${gameType}_stats`, JSON.stringify(GameStates[gameType]));
+        }
+
+        function updateGameStatsDisplay(gameType) {
+            const stats = GameStates[gameType];
+            switch(gameType) {
+                case 'coinFlip':
+                    document.getElementById('coinFlipWins').textContent = stats.wins;
+                    document.getElementById('coinFlipLosses').textContent = stats.losses;
+                    document.getElementById('coinFlipProfit').textContent = stats.profit.toFixed(2) + ' ZTC';
+                    break;
+                case 'rps':
+                    document.getElementById('rpsWins').textContent = stats.wins;
+                    document.getElementById('rpsLosses').textContent = stats.losses;
+                    document.getElementById('rpsProfit').textContent = stats.profit.toFixed(2) + ' ZTC';
+                    break;
+                case 'wheel':
+                    document.getElementById('wheelSpins').textContent = stats.spins;
+                    document.getElementById('wheelTotalWon').textContent = stats.totalWon.toFixed(2) + ' ZTC';
+                    document.getElementById('wheelBiggestWin').textContent = stats.biggestWin.toFixed(2) + ' ZTC';
+                    break;
+                case 'blackjack':
+                    document.getElementById('blackjackWins').textContent = stats.wins;
+                    document.getElementById('blackjackLosses').textContent = stats.losses;
+                    document.getElementById('blackjackProfit').textContent = stats.profit.toFixed(2) + ' ZTC';
+                    break;
+            }
+        }
+
+        // Generic function to send bet transaction
+        async function sendBetTransaction(gameType, betAmount) {
+            try {
+                const transactionParameters = {
+                    from: AppState.userAddress,
+                    to: AppState.userAddress,
+                    value: '0x' + etherToWei(betAmount).toString(16),
+                    gas: '0x' + (50000).toString(16),
+                    chainId: ZENCHAIN_CONFIG.chainId
+                };
+
+                const txHash = await window.ethereum.request({
+                    method: 'eth_sendTransaction',
+                    params: [transactionParameters]
+                });
+
+                return { success: true, txHash };
+            } catch (error) {
+                return { success: false, error };
+            }
+        }
+
+        // Coin Flip Game
+        async function playCoinFlip(userChoice) {
+            if (GameStates.coinFlip.isPlaying) return;
+            
+            if (!AppState.userAddress) {
+                showNotification('Please connect MetaMask first', true);
+                return;
+            }
+
+            if (parseFloat(AppState.userBalance) < GAME_CONFIG.coinFlip.bet) {
+                showNotification('Insufficient balance!', true);
+                return;
+            }
+
+            GameStates.coinFlip.isPlaying = true;
+            document.getElementById('headsBtn').disabled = true;
+            document.getElementById('tailsBtn').disabled = true;
+
+            const coin = document.getElementById('coinFlipCoin');
+            const resultDiv = document.getElementById('coinFlipResult');
+            const resultTitle = document.getElementById('coinFlipResultTitle');
+            const resultMessage = document.getElementById('coinFlipResultMessage');
+            const transactionInfo = document.getElementById('coinFlipTransactionInfo');
+
+            coin.classList.add('flipping');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'game-result';
+            resultTitle.textContent = 'Processing...';
+            resultMessage.textContent = 'Sending transaction to blockchain...';
+            transactionInfo.textContent = '';
+
+            try {
+                // Send transaction first
+                const transactionResult = await sendBetTransaction('coinFlip', GAME_CONFIG.coinFlip.bet);
+                
+                if (!transactionResult.success) {
+                    throw transactionResult.error;
+                }
+
+                transactionInfo.textContent = `TX: ${transactionResult.txHash.substring(0, 10)}...`;
+
+                // Wait for animation
+                await new Promise(resolve => setTimeout(resolve, 3000));
+
+                // Determine result
+                const randomResult = Math.random() < 0.5 ? 'heads' : 'tails';
+                const userWon = userChoice === randomResult;
+
+                coin.classList.remove('flipping');
+                
+                if (randomResult === 'tails') {
+                    coin.style.transform = 'rotateY(180deg)';
+                } else {
+                    coin.style.transform = 'rotateY(0deg)';
+                }
+
+                if (userWon) {
+                    resultDiv.className = 'game-result result-win';
+                    resultTitle.textContent = '🎉 You Won!';
+                    resultMessage.textContent = `Congratulations! You won ${GAME_CONFIG.coinFlip.multiplier} ZTC!`;
+                    
+                    GameStates.coinFlip.wins++;
+                    GameStates.coinFlip.profit += (GAME_CONFIG.coinFlip.multiplier - GAME_CONFIG.coinFlip.bet);
+                    showNotification(`🎯 Coin Flip Win! +${GAME_CONFIG.coinFlip.multiplier} ZTC`);
+
+                } else {
+                    resultDiv.className = 'game-result result-lose';
+                    resultTitle.textContent = '💔 You Lost';
+                    resultMessage.textContent = `Better luck next time! Lost ${GAME_CONFIG.coinFlip.bet} ZTC.`;
+                    
+                    GameStates.coinFlip.losses++;
+                    GameStates.coinFlip.profit -= GAME_CONFIG.coinFlip.bet;
+                    showNotification(`💔 Coin Flip Loss! -${GAME_CONFIG.coinFlip.bet} ZTC`);
+                }
+
+                saveGameStats('coinFlip');
+                updateGameStatsDisplay('coinFlip');
+                
+                setTimeout(() => {
+                    updateBalance();
+                }, 2000);
+
+            } catch (error) {
+                console.error('Coin flip game error:', error);
+                
+                coin.classList.remove('flipping');
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'game-result result-lose';
+                resultTitle.textContent = 'Transaction Failed';
+                
+                if (error.code === 4001) {
+                    resultMessage.textContent = 'Transaction cancelled by user';
+                } else if (error.message?.includes('insufficient funds')) {
+                    resultMessage.textContent = 'Insufficient funds for bet';
+                } else {
+                    resultMessage.textContent = 'Transaction failed: ' + (error.message || 'Unknown error');
+                }
+                
+                showNotification('Coin flip transaction failed', true);
+            } finally {
+                setTimeout(() => {
+                    document.getElementById('headsBtn').disabled = false;
+                    document.getElementById('tailsBtn').disabled = false;
+                    GameStates.coinFlip.isPlaying = false;
+                }, 2000);
+            }
+        }
+
+        // Rock Paper Scissors Game
+        async function playRPS(userChoice) {
+            if (GameStates.rps.isPlaying) return;
+            
+            if (!AppState.userAddress) {
+                showNotification('Please connect MetaMask first', true);
+                return;
+            }
+
+            if (parseFloat(AppState.userBalance) < GAME_CONFIG.rps.bet) {
+                showNotification('Insufficient balance!', true);
+                return;
+            }
+
+            GameStates.rps.isPlaying = true;
+            document.querySelectorAll('.rps-choice').forEach(btn => btn.disabled = true);
+
+            const playerChoiceEl = document.getElementById('playerRPSChoice');
+            const computerChoiceEl = document.getElementById('computerRPSChoice');
+            const resultDiv = document.getElementById('rpsResult');
+            const resultTitle = document.getElementById('rpsResultTitle');
+            const resultMessage = document.getElementById('rpsResultMessage');
+            const transactionInfo = document.getElementById('rpsTransactionInfo');
+
+            // Show player choice immediately
+            playerChoiceEl.textContent = getRPSIcon(userChoice);
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'game-result';
+            resultTitle.textContent = 'Processing...';
+            resultMessage.textContent = 'Sending transaction to blockchain...';
+            transactionInfo.textContent = '';
+
+            try {
+                // Send transaction first
+                const transactionResult = await sendBetTransaction('rps', GAME_CONFIG.rps.bet);
+                
+                if (!transactionResult.success) {
+                    throw transactionResult.error;
+                }
+
+                transactionInfo.textContent = `TX: ${transactionResult.txHash.substring(0, 10)}...`;
+
+                // Computer makes choice
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                const choices = ['rock', 'paper', 'scissors'];
+                const computerChoice = choices[Math.floor(Math.random() * 3)];
+                computerChoiceEl.textContent = getRPSIcon(computerChoice);
+
+                // Determine winner
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                let userWon = false;
+                
+                if (userChoice === computerChoice) {
+                    // Tie
+                    resultDiv.className = 'game-result';
+                    resultTitle.textContent = '🤝 It\'s a Tie!';
+                    resultMessage.textContent = 'No one wins! Bet returned.';
+                    showNotification(`🤝 RPS Tie! Bet returned`);
+                } else if (
+                    (userChoice === 'rock' && computerChoice === 'scissors') ||
+                    (userChoice === 'paper' && computerChoice === 'rock') ||
+                    (userChoice === 'scissors' && computerChoice === 'paper')
+                ) {
+                    // User wins
+                    userWon = true;
+                    resultDiv.className = 'game-result result-win';
+                    resultTitle.textContent = '🎉 You Won!';
+                    resultMessage.textContent = `Congratulations! You won ${GAME_CONFIG.rps.multiplier} ZTC!`;
+                    
+                    GameStates.rps.wins++;
+                    GameStates.rps.profit += (GAME_CONFIG.rps.multiplier - GAME_CONFIG.rps.bet);
+                    showNotification(`🎯 RPS Win! +${GAME_CONFIG.rps.multiplier} ZTC`);
+                } else {
+                    // User loses
+                    resultDiv.className = 'game-result result-lose';
+                    resultTitle.textContent = '💔 You Lost';
+                    resultMessage.textContent = `Better luck next time! Lost ${GAME_CONFIG.rps.bet} ZTC.`;
+                    
+                    GameStates.rps.losses++;
+                    GameStates.rps.profit -= GAME_CONFIG.rps.bet;
+                    showNotification(`💔 RPS Loss! -${GAME_CONFIG.rps.bet} ZTC`);
+                }
+
+                saveGameStats('rps');
+                updateGameStatsDisplay('rps');
+                
+                setTimeout(() => {
+                    updateBalance();
+                }, 2000);
+
+            } catch (error) {
+                console.error('RPS game error:', error);
+                
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'game-result result-lose';
+                resultTitle.textContent = 'Transaction Failed';
+                
+                if (error.code === 4001) {
+                    resultMessage.textContent = 'Transaction cancelled by user';
+                } else if (error.message?.includes('insufficient funds')) {
+                    resultMessage.textContent = 'Insufficient funds for bet';
+                } else {
+                    resultMessage.textContent = 'Transaction failed: ' + (error.message || 'Unknown error');
+                }
+                
+                showNotification('RPS transaction failed', true);
+            } finally {
+                setTimeout(() => {
+                    document.querySelectorAll('.rps-choice').forEach(btn => btn.disabled = false);
+                    GameStates.rps.isPlaying = false;
+                }, 2000);
+            }
+        }
+
+        function getRPSIcon(choice) {
+            switch(choice) {
+                case 'rock': return '🪨';
+                case 'paper': return '📄';
+                case 'scissors': return '✂️';
+                default: return '❓';
+            }
+        }
+
+        // Wheel of Fortune Game
+        async function spinWheel() {
+            if (GameStates.wheel.isPlaying) return;
+            
+            if (!AppState.userAddress) {
+                showNotification('Please connect MetaMask first', true);
+                return;
+            }
+
+            if (parseFloat(AppState.userBalance) < GAME_CONFIG.wheel.bet) {
+                showNotification('Insufficient balance!', true);
+                return;
+            }
+
+            GameStates.wheel.isPlaying = true;
+            document.getElementById('spinBtn').disabled = true;
+
+            const wheel = document.getElementById('fortuneWheel');
+            const resultDiv = document.getElementById('wheelResult');
+            const resultTitle = document.getElementById('wheelResultTitle');
+            const resultMessage = document.getElementById('wheelResultMessage');
+            const transactionInfo = document.getElementById('wheelTransactionInfo');
+
+            wheel.classList.add('spinning');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'game-result';
+            resultTitle.textContent = 'Processing...';
+            resultMessage.textContent = 'Sending transaction to blockchain...';
+            transactionInfo.textContent = '';
+
+            try {
+                // Send transaction first
+                const transactionResult = await sendBetTransaction('wheel', GAME_CONFIG.wheel.bet);
+                
+                if (!transactionResult.success) {
+                    throw transactionResult.error;
+                }
+
+                transactionInfo.textContent = `TX: ${transactionResult.txHash.substring(0, 10)}...`;
+
+                // Wait for wheel spin animation
+                await new Promise(resolve => setTimeout(resolve, 3000));
+
+                // Determine prize
+                const randomMultiplier = GAME_CONFIG.wheel.multipliers[Math.floor(Math.random() * GAME_CONFIG.wheel.multipliers.length)];
+                const prize = GAME_CONFIG.wheel.bet * randomMultiplier;
+
+                wheel.classList.remove('spinning');
+
+                if (prize > GAME_CONFIG.wheel.bet) {
+                    resultDiv.className = 'game-result result-win';
+                    resultTitle.textContent = '🎉 You Won!';
+                    resultMessage.textContent = `Congratulations! You won ${prize.toFixed(2)} ZTC!`;
+                    
+                    GameStates.wheel.spins++;
+                    GameStates.wheel.totalWon += prize;
+                    if (prize > GameStates.wheel.biggestWin) {
+                        GameStates.wheel.biggestWin = prize;
+                    }
+                    showNotification(`🎡 Wheel Win! +${prize.toFixed(2)} ZTC`);
+                } else {
+                    resultDiv.className = 'game-result result-lose';
+                    resultTitle.textContent = '💔 You Lost';
+                    resultMessage.textContent = `Better luck next time! Lost ${GAME_CONFIG.wheel.bet} ZTC.`;
+                    
+                    GameStates.wheel.spins++;
+                    showNotification(`💔 Wheel Loss! -${GAME_CONFIG.wheel.bet} ZTC`);
+                }
+
+                saveGameStats('wheel');
+                updateGameStatsDisplay('wheel');
+                
+                setTimeout(() => {
+                    updateBalance();
+                }, 2000);
+
+            } catch (error) {
+                console.error('Wheel game error:', error);
+                
+                wheel.classList.remove('spinning');
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'game-result result-lose';
+                resultTitle.textContent = 'Transaction Failed';
+                
+                if (error.code === 4001) {
+                    resultMessage.textContent = 'Transaction cancelled by user';
+                } else if (error.message?.includes('insufficient funds')) {
+                    resultMessage.textContent = 'Insufficient funds for bet';
+                } else {
+                    resultMessage.textContent = 'Transaction failed: ' + (error.message || 'Unknown error');
+                }
+                
+                showNotification('Wheel transaction failed', true);
+            } finally {
+                setTimeout(() => {
+                    document.getElementById('spinBtn').disabled = false;
+                    GameStates.wheel.isPlaying = false;
+                }, 2000);
+            }
+        }
+
+        // Blackjack Game
+        async function startBlackjack() {
+            if (GameStates.blackjack.isPlaying) return;
+            
+            if (!AppState.userAddress) {
+                showNotification('Please connect MetaMask first', true);
+                return;
+            }
+
+            if (parseFloat(AppState.userBalance) < GAME_CONFIG.blackjack.bet) {
+                showNotification('Insufficient balance!', true);
+                return;
+            }
+
+            GameStates.blackjack.isPlaying = true;
+            document.getElementById('startBJBtn').disabled = true;
+
+            const resultDiv = document.getElementById('blackjackResult');
+            const resultTitle = document.getElementById('blackjackResultTitle');
+            const resultMessage = document.getElementById('blackjackResultMessage');
+            const transactionInfo = document.getElementById('blackjackTransactionInfo');
+
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'game-result';
+            resultTitle.textContent = 'Processing...';
+            resultMessage.textContent = 'Sending transaction to blockchain...';
+            transactionInfo.textContent = '';
+
+            try {
+                // Send transaction first
+                const transactionResult = await sendBetTransaction('blackjack', GAME_CONFIG.blackjack.bet);
+                
+                if (!transactionResult.success) {
+                    throw transactionResult.error;
+                }
+
+                transactionInfo.textContent = `TX: ${transactionResult.txHash.substring(0, 10)}...`;
+
+                // Initialize blackjack game
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                GameStates.blackjack.playerCards = [getRandomCard(), getRandomCard()];
+                GameStates.blackjack.dealerCards = [getRandomCard(), getRandomCard()];
+                GameStates.blackjack.gameStarted = true;
+
+                document.getElementById('hitBtn').disabled = false;
+                document.getElementById('standBtn').disabled = false;
+                document.getElementById('startBJBtn').disabled = true;
+
+                updateBlackjackDisplay();
+                
+                resultDiv.className = 'game-result';
+                resultTitle.textContent = 'Blackjack Started';
+                resultMessage.textContent = 'Make your move: HIT or STAND';
+
+            } catch (error) {
+                console.error('Blackjack game error:', error);
+                
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'game-result result-lose';
+                resultTitle.textContent = 'Transaction Failed';
+                
+                if (error.code === 4001) {
+                    resultMessage.textContent = 'Transaction cancelled by user';
+                } else if (error.message?.includes('insufficient funds')) {
+                    resultMessage.textContent = 'Insufficient funds for bet';
+                } else {
+                    resultMessage.textContent = 'Transaction failed: ' + (error.message || 'Unknown error');
+                }
+                
+                showNotification('Blackjack transaction failed', true);
+                GameStates.blackjack.isPlaying = false;
+                document.getElementById('startBJBtn').disabled = false;
+            }
+        }
+
+        function getRandomCard() {
+            const values = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+            const suits = ['♠', '♥', '♦', '♣'];
+            return {
+                value: values[Math.floor(Math.random() * values.length)],
+                suit: suits[Math.floor(Math.random() * suits.length)]
+            };
+        }
+
+        function getCardValue(card) {
+            if (['J', 'Q', 'K'].includes(card.value)) return 10;
+            if (card.value === 'A') return 11; // Simplified Ace handling
+            return parseInt(card.value);
+        }
+
+        function calculateScore(cards) {
+            let score = 0;
+            let aces = 0;
+            
+            for (let card of cards) {
+                if (card.value === 'A') {
+                    aces++;
+                    score += 11;
+                } else {
+                    score += getCardValue(card);
+                }
+            }
+            
+            // Adjust for aces
+            while (score > 21 && aces > 0) {
+                score -= 10;
+                aces--;
+            }
+            
+            return score;
+        }
+
+        function updateBlackjackDisplay() {
+            const playerCardsContainer = document.querySelector('#blackjackModal .cards-container');
+            const playerScoreEl = document.getElementById('playerScore');
+            const dealerScoreEl = document.getElementById('dealerScore');
+            
+            // Clear existing cards
+            playerCardsContainer.innerHTML = '';
+            
+            // Show player cards
+            GameStates.blackjack.playerCards.forEach(card => {
+                const cardEl = document.createElement('div');
+                cardEl.className = `card ${['♥', '♦'].includes(card.suit) ? 'red' : ''}`;
+                cardEl.textContent = `${card.value}${card.suit}`;
+                playerCardsContainer.appendChild(cardEl);
+            });
+            
+            // Update scores
+            playerScoreEl.textContent = calculateScore(GameStates.blackjack.playerCards);
+        }
+
+        async function blackjackAction(action) {
+            if (!GameStates.blackjack.gameStarted) return;
+            
+            const resultDiv = document.getElementById('blackjackResult');
+            const resultTitle = document.getElementById('blackjackResultTitle');
+            const resultMessage = document.getElementById('blackjackResultMessage');
+
+            if (action === 'hit') {
+                // Player draws a card
+                GameStates.blackjack.playerCards.push(getRandomCard());
+                updateBlackjackDisplay();
+                
+                const playerScore = calculateScore(GameStates.blackjack.playerCards);
+                
+                if (playerScore > 21) {
+                    // Player busts
+                    endBlackjackGame('dealer');
+                }
+                
+            } else if (action === 'stand') {
+                // Dealer's turn
+                document.getElementById('hitBtn').disabled = true;
+                document.getElementById('standBtn').disabled = true;
+                
+                let dealerScore = calculateScore(GameStates.blackjack.dealerCards);
+                
+                // Dealer draws until 17 or higher
+                while (dealerScore < 17) {
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    GameStates.blackjack.dealerCards.push(getRandomCard());
+                    dealerScore = calculateScore(GameStates.blackjack.dealerCards);
+                }
+                
+                // Determine winner
+                const playerScore = calculateScore(GameStates.blackjack.playerCards);
+                
+                if (dealerScore > 21 || playerScore > dealerScore) {
+                    endBlackjackGame('player');
+                } else if (dealerScore > playerScore) {
+                    endBlackjackGame('dealer');
+                } else {
+                    endBlackjackGame('tie');
+                }
+            }
+        }
+
+        function endBlackjackGame(winner) {
+            const resultDiv = document.getElementById('blackjackResult');
+            const resultTitle = document.getElementById('blackjackResultTitle');
+            const resultMessage = document.getElementById('blackjackResultMessage');
+            
+            let prize = 0;
+            
+            if (winner === 'player') {
+                const playerScore = calculateScore(GameStates.blackjack.playerCards);
+                const isBlackjack = GameStates.blackjack.playerCards.length === 2 && playerScore === 21;
+                
+                prize = isBlackjack ? 
+                    GAME_CONFIG.blackjack.bet * GAME_CONFIG.blackjack.blackjackMultiplier : 
+                    GAME_CONFIG.blackjack.bet * GAME_CONFIG.blackjack.multiplier;
+                
+                resultDiv.className = 'game-result result-win';
+                resultTitle.textContent = isBlackjack ? '🃏 Blackjack!' : '🎉 You Won!';
+                resultMessage.textContent = `Congratulations! You won ${prize.toFixed(2)} ZTC!`;
+                
+                GameStates.blackjack.wins++;
+                GameStates.blackjack.profit += (prize - GAME_CONFIG.blackjack.bet);
+                showNotification(`🃏 Blackjack Win! +${prize.toFixed(2)} ZTC`);
+                
+            } else if (winner === 'dealer') {
+                resultDiv.className = 'game-result result-lose';
+                resultTitle.textContent = '💔 Dealer Wins';
+                resultMessage.textContent = `Better luck next time! Lost ${GAME_CONFIG.blackjack.bet} ZTC.`;
+                
+                GameStates.blackjack.losses++;
+                GameStates.blackjack.profit -= GAME_CONFIG.blackjack.bet;
+                showNotification(`💔 Blackjack Loss! -${GAME_CONFIG.blackjack.bet} ZTC`);
+                
+            } else {
+                resultDiv.className = 'game-result';
+                resultTitle.textContent = '🤝 Push!';
+                resultMessage.textContent = 'It\'s a tie! Bet returned.';
+                showNotification(`🤝 Blackjack Tie! Bet returned`);
+            }
+            
+            saveGameStats('blackjack');
+            updateGameStatsDisplay('blackjack');
+            
+            // Reset game state
+            setTimeout(() => {
+                GameStates.blackjack.isPlaying = false;
+                GameStates.blackjack.gameStarted = false;
+                document.getElementById('hitBtn').disabled = true;
+                document.getElementById('standBtn').disabled = true;
+                document.getElementById('startBJBtn').disabled = false;
+                updateBalance();
+            }, 3000);
+        }
+
+        // Main MetaMask connection function
+        async function connectWallet() {
+            console.log('Connecting to MetaMask...');
+            
+            if (typeof window.ethereum === 'undefined') {
+                showNotification('Please install MetaMask!', true);
+                return;
+            }
+
+            try {
+                showNotification('Connecting to MetaMask...');
+                
+                const accounts = await window.ethereum.request({ 
+                    method: 'eth_requestAccounts'
+                });
+                
+                console.log('Connected accounts:', accounts);
+                
+                const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+                console.log('Current Chain ID:', chainId);
+                
+                if (chainId !== ZENCHAIN_CONFIG.chainId) {
+                    showNotification('Switching to ZenChain...');
+                    await switchToZenChain();
+                }
+                
+                AppState.userAddress = accounts[0];
+                await updateBalance();
+                showMainSections();
+                
+                showNotification('Connected successfully! Welcome 🎉');
+                console.log('Connected successfully:', AppState.userAddress);
+                
+            } catch (error) {
+                console.error('Connection error:', error);
+                if (error.code === 4001) {
+                    showNotification('Connection cancelled by user', true);
+                } else {
+                    showNotification('Connection failed. Please try again.', true);
+                }
+            }
+        }
+
+        async function switchToZenChain() {
+            try {
+                await window.ethereum.request({
+                    method: 'wallet_switchEthereumChain',
+                    params: [{ chainId: ZENCHAIN_CONFIG.chainId }]
+                });
+            } catch (switchError) {
+                if (switchError.code === 4902) {
+                    try {
+                        await window.ethereum.request({
+                            method: 'wallet_addEthereumChain',
+                            params: [ZENCHAIN_CONFIG]
+                        });
+                    } catch (addError) {
+                        throw new Error('Failed to add ZenChain network');
+                    }
+                } else {
+                    throw switchError;
+                }
+            }
+        }
+
+        async function updateBalance() {
+            if (!AppState.userAddress) return;
+            
+            try {
+                const balance = await window.ethereum.request({
+                    method: 'eth_getBalance',
+                    params: [AppState.userAddress, 'latest']
+                });
+                
+                AppState.userBalance = weiToEther(balance);
+                document.getElementById('balanceAmount').textContent = AppState.userBalance;
+                
+                console.log('Balance updated:', AppState.userBalance);
+                    
+            } catch (error) {
+                console.error('Balance error:', error);
+                showNotification('Error fetching balance', true);
+            }
+        }
+
+        function disconnectWallet() {
+            AppState.userAddress = null;
+            AppState.userBalance = '0';
+            
+            document.getElementById('connectSection').style.display = 'block';
+            document.getElementById('gamesSection').style.display = 'none';
+            document.getElementById('rewardsSection').style.display = 'none';
+            document.getElementById('walletInfo').style.display = 'none';
+            document.getElementById('connectButton').style.display = 'block';
+            
+            showNotification('Disconnected');
+            console.log('Disconnected');
+        }
+
+        function showMainSections() {
+            document.getElementById('connectSection').style.display = 'none';
+            document.getElementById('gamesSection').style.display = 'block';
+            document.getElementById('rewardsSection').style.display = 'block';
+            document.getElementById('walletInfo').style.display = 'flex';
+            document.getElementById('connectButton').style.display = 'none';
+            initializeGMSystem();
+        }
+
+        function openChest() {
+            if (AppState.gmPoints < GM_CONFIG.REQUIRED_GM_FOR_CHEST) {
+                showNotification(`You need ${GM_CONFIG.REQUIRED_GM_FOR_CHEST} GM points to open a chest!`, true);
+                return;
+            }
+
+            const rewards = [25, 35, 45, 55, 75];
+            const randomReward = rewards[Math.floor(Math.random() * rewards.length)];
+            
+            AppState.gmPoints -= GM_CONFIG.REQUIRED_GM_FOR_CHEST;
+            saveGMData();
+            updateGMDisplay();
+            
+            showNotification(`🎉 Congratulations! You won ${randomReward} ZTC from Bronze Chest!`);
+        }
+
+        if (typeof window.ethereum !== 'undefined') {
+            window.ethereum.on('accountsChanged', (accounts) => {
+                console.log('Accounts changed:', accounts);
+                if (accounts.length === 0) {
+                    disconnectWallet();
+                } else {
+                    window.location.reload();
+                }
+            });
+            
+            window.ethereum.on('chainChanged', (chainId) => {
+                console.log('Chain changed:', chainId);
+                if (chainId !== ZENCHAIN_CONFIG.chainId) {
+                    showNotification('Please switch to ZenChain Testnet!', true);
+                } else {
+                    showNotification('Network switched to ZenChain');
+                    window.location.reload();
+                }
+            });
+        }
+
+        window.addEventListener('load', function() {
+            console.log('Page loaded');
+            initializeGMSystem();
+            
+            const testButton = document.createElement('button');
+            testButton.textContent = 'Test Cooldown Reset';
+            testButton.style.position = 'fixed';
+            testButton.style.bottom = '10px';
+            testButton.style.left = '10px';
+            testButton.style.zIndex = '1000';
+            testButton.style.background = 'var(--gold)';
+            testButton.style.color = 'black';
+            testButton.style.padding = '10px';
+            testButton.style.border = 'none';
+            testButton.style.borderRadius = '5px';
+            testButton.style.cursor = 'pointer';
+            testButton.onclick = function() {
+                AppState.lastGMClaim = null;
+                checkGMCooldown();
+                showNotification('Cooldown reset for testing');
+            };
+            
+            document.body.appendChild(testButton);
+            
+            if (typeof window.ethereum !== 'undefined') {
+                window.ethereum.request({ method: 'eth_accounts' })
+                    .then(accounts => {
+                        if (accounts.length > 0) {
+                            console.log('User already connected:', accounts[0]);
+                            AppState.userAddress = accounts[0];
+                            updateBalance();
+                            showMainSections();
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Connection check error:', error);
+                    });
+            }
+        });
+    </script>
+</body>
+</html>
